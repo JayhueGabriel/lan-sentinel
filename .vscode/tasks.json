@@ -5,14 +5,13 @@
       "label": "C++ Build (g++)",
       "type": "shell",
       "windows": {
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-ExecutionPolicy", "Bypass",
-          "-Command",
-          "if (!(Test-Path build)) { New-Item -ItemType Directory -Path build | Out-Null }; g++ -std=c++17 src/main.cpp -o build/app"
-        ]
-      },
+      "command": "powershell",
+      "args": [
+        "-NoProfile","-ExecutionPolicy","Bypass","-Command",
+        "if (!(Test-Path build)) { New-Item -ItemType Directory -Path build | Out-Null }; g++ -std=c++17 src/main.cpp -o build/app -lpcap"
+      ]
+    }
+,
       "linux": {
         "command": "bash",
         "args": [
@@ -24,7 +23,8 @@
         "command": "bash",
         "args": [
           "-lc",
-          "mkdir -p build && g++ -std=c++17 src/main.cpp -o build/app"
+          "mkdir -p build && g++ -std=c++17 src/main.cpp -o build/app",
+          "-lpcap"
         ]
       },
       "group": { "kind": "build", "isDefault": true },
