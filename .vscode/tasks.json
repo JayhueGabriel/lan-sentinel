@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C++ Build (g++)",
+      "type": "shell",
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy", "Bypass",
+          "-Command",
+          "if (!(Test-Path build)) { New-Item -ItemType Directory -Path build | Out-Null }; g++ -std=c++17 src/main.cpp -o build/app"
+        ]
+      },
+      "linux": {
+        "command": "bash",
+        "args": [
+          "-lc",
+          "mkdir -p build && g++ -std=c++17 src/main.cpp -o build/app"
+        ]
+      },
+      "osx": {
+        "command": "bash",
+        "args": [
+          "-lc",
+          "mkdir -p build && g++ -std=c++17 src/main.cpp -o build/app"
+        ]
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "options": { "cwd": "${workspaceFolder}" }
+    }
+  ]
+}

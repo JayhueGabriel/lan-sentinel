@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run app",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/app.exe",   // note the .exe on Windows
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,        // pauses at main so you see the window
+      "externalConsole": false,   // use VS Code's built-in terminal so it stays open
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "C++ Build (g++)"
+    }
+  ]
+}
